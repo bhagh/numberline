@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" class="game-display-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Line — Game Window</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="game-display">
+  <div class="game-viewport-frame">
+    <div class="game-viewport-scaler" id="game-viewport-scaler">
+      <div class="game-viewport" id="game-viewport">
+        <div class="game-main">
+          <div class="podium-row" id="podium-row"></div>
+
+          <div class="pot-display" id="pot-display">
+            <span class="pot-value" id="pot-value">0</span>
+          </div>
+
+          <div class="numberline" id="numberline"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-badge">Game Window</div>
+
+  <template id="podium-template">
+    <div class="player-podium" data-player-index="">
+      <p class="player-podium-name">Player</p>
+      <div class="player-podium-score-wrap">
+        <span class="player-podium-score">0</span>
+      </div>
+    </div>
+  </template>
+
+  <template id="ball-template">
+    <div class="nl-slot" data-index="">
+      <div class="nl-ball">
+        <span class="nl-guess nl-guess-up" hidden aria-label="Guess higher"></span>
+        <div class="nl-ball-inner">
+          <div class="nl-ball-face nl-ball-front"><span class="nl-ball-mark">?</span></div>
+          <div class="nl-ball-face nl-ball-back">
+            <span class="nl-ball-flash"></span>
+            <span class="nl-ball-value"></span>
+          </div>
+        </div>
+        <span class="nl-guess nl-guess-down" hidden aria-label="Guess lower"></span>
+      </div>
+    </div>
+  </template>
+
+  <script src="js/shared.js"></script>
+  <script src="js/game-state.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

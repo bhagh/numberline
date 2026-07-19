@@ -1,0 +1,27 @@
+/**
+ * Number Line — Theme variables
+ */
+
+:root {
+  --color-bg-start: #141824;
+  --color-bg-mid: #1a2235;
+  --color-bg-end: #0d1220;
+  --color-text: #f4f6fb;
+  --font-family: system-ui, -apple-system, sans-serif;
+
+  --game-design-width: 1920;
+  --game-design-height: 1080;
+
+  --ball-size: 132px;
+  --ball-gap: 20px;
+  --ball-border: rgba(255, 255, 255, 0.18);
+  --ball-border-lit: #ffd166;
+  --ball-glow: rgba(255, 209, 102, 0.55);
+  --ball-hidden-bg: linear-gradient(160deg, #26324f 0%, #141c2e 100%);
+  --ball-revealed-bg: radial-gradient(circle at 35% 28%, #8fd0ff 0%, #4a90d9 45%, #275e9c 100%);
+
+  --color-accent: #74b9ff;
+  --color-success: #55efc4;
+  --color-danger: #ff7675;
+  --color-gold: #ffd166;
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Line — Game Controller</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/controller.css">
+</head>
+<body>
+  <h1>Number Line Controller</h1>
+  <p class="subtitle">Control the game here. Open the game window on the same computer for the display.</p>
+
+  <div class="status-bar" id="status-bar">
+    <span class="status-dot"></span>
+    <span id="status-text">Waiting for game window…</span>
+    <div class="status-bar-actions">
+      <div class="options-wrap">
+        <button type="button" class="options-btn" id="options-btn" aria-label="Game options" title="Game options" aria-expanded="false" aria-controls="options-panel">
+          <svg class="options-gear" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.63-.94l-.36-2.54A.5.5 0 0 0 13.9 2h-3.8a.5.5 0 0 0-.5.42l-.36 2.54c-.59.24-1.13.55-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.7 8.48a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94L2.82 14.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.23.4.32.64.22l2.39-.96c.5.39 1.04.7 1.63.94l.36 2.54c.05.24.26.42.5.42h3.8c.24 0 .45-.18.5-.42l.36-2.54c.59-.24 1.13-.55 1.63-.94l2.39.96c.24.1.51 0 .64-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/>
+          </svg>
+        </button>
+        <div class="options-panel" id="options-panel" hidden>
+          <h3 class="options-panel-title">Game Options</h3>
+          <p class="options-panel-label">Pot currency</p>
+          <div class="control-row currency-row">
+            <button type="button" class="btn btn-secondary currency-btn" data-currency="USD">$ Dollar</button>
+            <button type="button" class="btn btn-secondary currency-btn" data-currency="GBP">£ Pound</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="open-game-btn" id="open-game-btn">Open Game Window</button>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="round-banner" id="round-banner">
+      <span class="round-phase" id="round-phase">Setup</span>
+      <span class="round-message" id="round-message">New number line ready.</span>
+      <span class="round-pot">Pot <strong id="round-pot">0</strong></span>
+    </div>
+    <div class="control-row">
+      <button type="button" class="btn" id="new-line-btn">New Number Line</button>
+      <button type="button" class="btn btn-secondary" id="reset-buzzers-btn">Reset Buzzers</button>
+      <button type="button" class="btn btn-secondary" id="clear-lockouts-btn">Clear Lockouts</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Number Line</h2>
+    <p class="panel-note">Players can buzz in right away — no need to reveal the first number first. The last slot is worth <strong>double</strong> points.</p>
+    <div class="nl-preview" id="nl-preview"></div>
+
+    <div class="control-row danger-assign-row">
+      <button type="button" class="btn btn-danger assign-danger-btn" data-count="1">1 Space</button>
+      <button type="button" class="btn btn-danger assign-danger-btn" data-count="2">2 Spaces</button>
+      <button type="button" class="btn btn-danger assign-danger-btn" data-count="3">3 Spaces</button>
+      <button type="button" class="btn btn-secondary" id="show-danger-btn" hidden>Reveal Danger</button>
+      <span class="danger-status" id="danger-status">No danger squares set</span>
+    </div>
+    <p class="panel-note">Secretly picks that many slots at random. The controller never shows which slots they are.</p>
+
+    <h3 class="control-group-label">Pot Multiplier <span class="control-group-hint">(testing)</span></h3>
+    <p class="panel-note">Revealed value &times; multiplier is added to the pot; the final slot still doubles.</p>
+    <div class="control-row multiplier-row" id="multiplier-row"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Buzz-In &amp; Answer</h2>
+    <p class="panel-note">Players buzz with keys <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> (or the buttons). Judge the buzzed player, then the player in control guesses higher or lower, you reveal the number, then resolve to score.</p>
+
+    <h3 class="control-group-label">Buzzers</h3>
+    <div class="control-row buzz-row" id="buzz-row"></div>
+
+    <h3 class="control-group-label">Judge Buzz-In</h3>
+    <div class="control-row">
+      <button type="button" class="btn btn-success" id="judge-correct-btn" disabled>Correct — Take Control</button>
+      <button type="button" class="btn btn-danger" id="judge-wrong-btn" disabled>Wrong — Lock Out</button>
+      <button type="button" class="btn btn-secondary" id="pass-btn" disabled>Pass</button>
+    </div>
+
+    <h3 class="control-group-label">Guess (Higher / Lower)</h3>
+    <div class="control-row">
+      <button type="button" class="btn" id="guess-higher-btn" disabled>&#9650; Guess Higher</button>
+      <button type="button" class="btn" id="guess-lower-btn" disabled>&#9660; Guess Lower</button>
+    </div>
+
+    <h3 class="control-group-label">Reveal &amp; Resolve</h3>
+    <div class="control-row">
+      <button type="button" class="btn btn-secondary" id="reveal-number-btn" disabled>Reveal Number</button>
+      <button type="button" class="btn" id="resolve-btn" disabled>Resolve</button>
+      <button type="button" class="btn btn-gold" id="bank-btn" disabled>Stop &amp; Bank Pot</button>
+      <button type="button" class="btn btn-danger" id="danger-check-btn" disabled>Danger Check</button>
+    </div>
+
+    <h3 class="control-group-label">Players</h3>
+    <p class="panel-note">Set player names and adjust scores. Updates appear on the game window podiums.</p>
+    <div class="player-controls-grid" id="player-controls-grid"></div>
+    <div class="player-points-actions control-row">
+      <button type="button" class="btn btn-secondary" id="clear-scores-btn">Clear All Scores</button>
+      <button type="button" class="btn btn-danger" id="reset-game-btn">Reset Game</button>
+    </div>
+  </section>
+
+  <p class="hint" id="controller-hint">Open the game window, then reveal the first number to begin.</p>
+
+  <template id="buzz-button-template">
+    <button type="button" class="btn buzz-btn" data-player-index="">
+      <span class="buzz-btn-key"></span>
+      <span class="buzz-btn-name">Player</span>
+    </button>
+  </template>
+
+  <template id="player-control-template">
+    <div class="player-control" data-player-index="">
+      <p class="player-control-heading"><span class="player-control-key"></span> <span class="player-control-title">Player</span></p>
+      <label class="player-control-label">Name
+        <input type="text" class="player-name-input" maxlength="18">
+      </label>
+      <label class="player-control-label">Score
+        <span class="player-score-field">
+          <span class="player-score-currency">$</span>
+          <input type="number" class="player-score-input" step="10">
+        </span>
+      </label>
+      <div class="control-row score-adjust-row">
+        <button type="button" class="btn btn-secondary score-adjust" data-delta="-50">-50</button>
+        <button type="button" class="btn btn-secondary score-adjust" data-delta="-10">-10</button>
+        <button type="button" class="btn btn-secondary score-adjust" data-delta="10">+10</button>
+        <button type="button" class="btn btn-secondary score-adjust" data-delta="50">+50</button>
+      </div>
+      <button type="button" class="btn btn-success make-active-btn" disabled>Make Active</button>
+    </div>
+  </template>
+
+  <template id="nl-preview-template">
+    <div class="nl-preview-slot" data-index="">
+      <span class="nl-preview-arrow nl-preview-up" hidden>&#9650;</span>
+      <span class="nl-preview-pos"></span>
+      <span class="nl-preview-value">?</span>
+      <span class="nl-preview-double" hidden>2&times;</span>
+      <span class="nl-preview-arrow nl-preview-down" hidden>&#9660;</span>
+    </div>
+  </template>
+
+  <script src="js/shared.js"></script>
+  <script src="js/game-state.js"></script>
+  <script src="js/controller.js"></script>
+</body>
+</html>
